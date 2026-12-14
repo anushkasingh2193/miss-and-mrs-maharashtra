@@ -67,13 +67,13 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
                 data-junior-winner-photo={activeTab === "winners" ? "true" : undefined}
                 className="luxury-hover-card group flex min-w-0 flex-col overflow-hidden border gold-divider bg-[#050914]"
               >
-                <div className="aspect-[4/3] bg-black/30 p-1.5 sm:p-2">
+                <div className="relative aspect-[4/3] min-h-0 overflow-hidden bg-black/30 p-1.5 sm:p-2">
                   <img
                     src={photo.image}
                     alt={photo.alt}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-contain transition duration-500 group-hover:brightness-105"
+                    className="absolute inset-0 h-full w-full object-contain p-1.5 transition duration-500 group-hover:brightness-105 sm:p-2"
                   />
                 </div>
                 <figcaption className="border-t gold-divider px-3 py-3 sm:px-4 sm:py-4">

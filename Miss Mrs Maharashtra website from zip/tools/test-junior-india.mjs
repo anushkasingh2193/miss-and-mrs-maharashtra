@@ -37,8 +37,8 @@ try {
   assert.match(emptyHtml, /Event Gallery/, "the Junior India page should expose the event gallery tab");
   assert.match(emptyHtml, /Winners Gallery/, "the Junior India page should expose a separate winners gallery tab");
   const pageSource = readFileSync(new URL("../src/pages/JuniorIndia.tsx", import.meta.url), "utf8");
-  assert.match(pageSource, /aspect-\[4\/3\] bg-black\/30/, "gallery cards should use a compact landscape frame");
-  assert.match(pageSource, /h-full w-full object-contain/, "all Junior India photographs should show their full composition without cropping");
+  assert.match(pageSource, /relative aspect-\[4\/3\].*overflow-hidden/, "gallery cards should use a compact landscape frame");
+  assert.match(pageSource, /absolute inset-0 h-full w-full object-contain/, "all Junior India photographs should stay inside the fixed frame without cropping");
   assert.doesNotMatch(pageSource, /object-cover/, "Junior India gallery photographs should never be cropped");
   for (const item of juniorIndiaEventGallery) {
     assert.match(item.image, /^\/missmrs-assets\/junior-india\/event-2026\//, "Junior India event photographs should use the dedicated new-event asset directory");
