@@ -100,6 +100,12 @@ for (const portrait of ["mrs-maharashtra-winner.jpg", "mrs-maharashtra-first-run
 for (const name of ["Sneha Kalbhor", "Apoorva Wandile", "Archana Kamble", "Shreyashi Walde", "Shruti Mishra", "Diksha Zade"]) {
   assert.match(data, new RegExp(`name: "${name}"`), `homepage winner slider should include ${name}`);
 }
+for (const name of ["Thoravi Tarpe", "Tanu Patel", "Kalyani Borkar", "Pranjal Vanjani", "Ankita Fokmare"]) {
+  assert.match(data, new RegExp(`name: "${name}"`), `homepage winner slider should include Season 4 titleholder ${name}`);
+}
+for (const portrait of ["thoravi-tarpe.webp", "tanu-patel.webp", "kalyani-borkar.webp", "pranjal-vanjani.webp", "ankita-fokmare.webp"]) {
+  assert.ok(existsSync(resolve(root, "public/missmrs-assets/season-4-winners", portrait)), `homepage Season 4 winner portrait must exist: ${portrait}`);
+}
 assert.doesNotMatch(data, /testimonial\/DSC000(?:76|97)\.JPG/, "homepage winner slider must not reference missing testimonial images");
 assert.match(testimonials, /InfiniteSlider/, "testimonial section should be animated");
 assert.match(testimonials, /direction="vertical"/, "testimonial cards should use continuous vertical motion");

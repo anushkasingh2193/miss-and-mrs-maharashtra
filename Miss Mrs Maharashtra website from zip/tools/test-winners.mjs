@@ -35,6 +35,13 @@ const expectedSeasonPortraits = [
     "/missmrs-assets/season-3-winners/miss-maharashtra-second-runner-up.jpg",
   ],
   [
+    "/missmrs-assets/season-4-winners/thoravi-tarpe.webp",
+    "/missmrs-assets/season-4-winners/tanu-patel.webp",
+    "/missmrs-assets/season-4-winners/kalyani-borkar.webp",
+    "/missmrs-assets/season-4-winners/pranjal-vanjani.webp",
+    "/missmrs-assets/season-4-winners/ankita-fokmare.webp",
+  ],
+  [
     "/missmrs-assets/website-zip-portrait/MS/winners/TS100950.jpg",
     "/missmrs-assets/website-zip-portrait/MS/winners/TS102272.jpg",
     "/missmrs-assets/website-zip-portrait/MS/winners/TS102292.jpg",
@@ -60,10 +67,9 @@ try {
     expectedSeasonPortraits,
     "each season should expose one curated portrait per person",
   );
-
   assert.deepEqual(
     ["Miss Maharashtra", "Mrs. Maharashtra"].map((category) => winnerSeasonGroups.filter((season) => season.eyebrow === category).length),
-    [3, 3],
+    [4, 3],
     "Miss and Mrs categories should expose their own season collections",
   );
 
@@ -112,6 +118,7 @@ try {
     ],
     "Season 3 should use the confirmed winner names in podium order",
   );
+
   assert.deepEqual(
     seasonThreeGroups.map((season) => season.placements),
     [
@@ -121,10 +128,24 @@ try {
     "Season 3 should label every titleholder placement",
   );
 
+  const seasonFourGroups = winnerSeasonGroups.filter((season) => season.title === "Season 4 Winners");
+  assert.equal(seasonFourGroups.length, 1, "Season 4 should currently be present only in the confirmed Miss Maharashtra archive");
+  assert.equal(seasonFourGroups[0].eyebrow, "Miss Maharashtra", "Season 4 titleholders should remain in the Miss Maharashtra category");
+  assert.deepEqual(
+    seasonFourGroups[0].names,
+    ["Thoravi Tarpe", "Tanu Patel", "Kalyani Borkar", "Pranjal Vanjani", "Ankita Fokmare"],
+    "Season 4 should preserve the confirmed titleholder names in podium order",
+  );
+  assert.deepEqual(
+    seasonFourGroups[0].placements,
+    ["Winner", "1st Runner-Up", "2nd Runner-Up", "3rd Runner-Up", "4th Runner-Up"],
+    "Season 4 should label all five confirmed placements",
+  );
+
   const html = renderToStaticMarkup(createElement(Winners, { navigate: () => {} }));
 
   assert.equal((html.match(/data-winner-category-tab="true"/g) ?? []).length, 2, "two winner category tabs should render");
-  assert.equal((html.match(/data-winner-season-tab="true"/g) ?? []).length, 3, "the default Miss category should render three season tabs");
+  assert.equal((html.match(/data-winner-season-tab="true"/g) ?? []).length, 4, "the default Miss category should render four season tabs");
   assert.equal((html.match(/data-winner-portrait="true"/g) ?? []).length, 3, "the default Miss season should render three unique portraits");
   assert.match(html, /aria-label="Winner categories"/, "Miss and Mrs controls should be exposed as a category tab list");
   assert.match(html, /aria-label="Miss Maharashtra seasons"/, "season controls should follow the active category");

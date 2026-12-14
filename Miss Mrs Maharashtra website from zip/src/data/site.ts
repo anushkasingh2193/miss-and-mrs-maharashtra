@@ -20,6 +20,7 @@ const DRIVE_MM = `${LOCAL}drive-mm/`;
 const SEASON_1_WINNERS = `${LOCAL}season-1-winners/`;
 const SEASON_2_WINNERS = `${LOCAL}season-2-winners/`;
 const SEASON_3_WINNERS = `${LOCAL}season-3-winners/`;
+const SEASON_4_WINNERS = `${LOCAL}season-4-winners/`;
 
 const stock = {
   runway: `${FAST}runway.jpg`,
@@ -61,6 +62,11 @@ export const mAndMWinnerPortfolio = [
 ];
 
 export const homepageWinnerSlider = [
+  { image: `${SEASON_4_WINNERS}thoravi-tarpe.webp`, name: "Thoravi Tarpe", place: "Winner", title: "Winner / Miss Maharashtra / Season 4" },
+  { image: `${SEASON_4_WINNERS}tanu-patel.webp`, name: "Tanu Patel", place: "1st Runner-Up", title: "1st Runner-Up / Miss Maharashtra / Season 4" },
+  { image: `${SEASON_4_WINNERS}kalyani-borkar.webp`, name: "Kalyani Borkar", place: "2nd Runner-Up", title: "2nd Runner-Up / Miss Maharashtra / Season 4" },
+  { image: `${SEASON_4_WINNERS}pranjal-vanjani.webp`, name: "Pranjal Vanjani", place: "3rd Runner-Up", title: "3rd Runner-Up / Miss Maharashtra / Season 4" },
+  { image: `${SEASON_4_WINNERS}ankita-fokmare.webp`, name: "Ankita Fokmare", place: "4th Runner-Up", title: "4th Runner-Up / Miss Maharashtra / Season 4" },
   { image: `${SEASON_3_WINNERS}mrs-maharashtra-winner.jpg`, name: "Sneha Kalbhor", place: "Winner", title: "Winner / Mrs. Maharashtra / Season 3" },
   { image: `${SEASON_3_WINNERS}mrs-maharashtra-first-runner-up.jpg`, name: "Apoorva Wandile", place: "1st Runner-Up", title: "1st Runner-Up / Mrs. Maharashtra / Season 3" },
   { image: `${SEASON_3_WINNERS}mrs-maharashtra-second-runner-up.jpg`, name: "Archana Kamble", place: "2nd Runner-Up", title: "2nd Runner-Up / Mrs. Maharashtra / Season 3" },
@@ -90,6 +96,27 @@ export type JuniorIndiaContestant = {
 };
 
 export const juniorIndiaContestants: JuniorIndiaContestant[] = [];
+
+export const juniorIndiaEventGallery = [
+  {
+    image: `${LOCAL}junior-india/event-2026/junior-finalists-arrival.webp`,
+    eyebrow: "Arrival",
+    title: "Junior India finalists",
+    alt: "Junior India finalists arriving together at the 2026 event",
+  },
+  {
+    image: `${LOCAL}junior-india/event-2026/junior-stage-spotlight.webp`,
+    eyebrow: "On stage",
+    title: "A confident first step",
+    alt: "Junior India finalist in a stage spotlight during the 2026 event",
+  },
+  {
+    image: `${LOCAL}junior-india/event-2026/junior-stage-together.webp`,
+    eyebrow: "Finale",
+    title: "The next generation",
+    alt: "Junior India finalists together on stage during the 2026 finale",
+  },
+] as const;
 
 export const navItems: Array<{ key: PageKey; label: string }> = [
   { key: "home", label: "Home" },
@@ -302,6 +329,20 @@ export const winnerSeasonGroups = [
     ],
     names: ["Shreyashi Walde", "Shruti Mishra", "Diksha Zade"],
     placements: ["Winner", "1st Runner-Up", "2nd Runner-Up"],
+  },
+  {
+    eyebrow: "Miss Maharashtra",
+    title: "Season 4 Winners",
+    note: "Miss Maharashtra winner and four runners-up from Season 4.",
+    images: [
+      `${SEASON_4_WINNERS}thoravi-tarpe.webp`,
+      `${SEASON_4_WINNERS}tanu-patel.webp`,
+      `${SEASON_4_WINNERS}kalyani-borkar.webp`,
+      `${SEASON_4_WINNERS}pranjal-vanjani.webp`,
+      `${SEASON_4_WINNERS}ankita-fokmare.webp`,
+    ],
+    names: ["Thoravi Tarpe", "Tanu Patel", "Kalyani Borkar", "Pranjal Vanjani", "Ankita Fokmare"],
+    placements: ["Winner", "1st Runner-Up", "2nd Runner-Up", "3rd Runner-Up", "4th Runner-Up"],
   },
   {
     eyebrow: "Miss Supraglobal",
