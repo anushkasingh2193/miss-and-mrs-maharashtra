@@ -66,23 +66,38 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
                 data-junior-event-photo={activeTab === "event" ? "true" : undefined}
                 data-junior-winner-photo={activeTab === "winners" ? "true" : undefined}
                 className={`luxury-hover-card group relative overflow-hidden border gold-divider bg-blush-wash ${
-                  activeTab === "event" ? "aspect-[4/5]" : "h-52 sm:h-56 lg:h-60"
+                  activeTab === "event" ? "aspect-[4/5]" : "flex flex-col bg-[#050914]"
                 }`}
               >
-                <img
-                  src={photo.image}
-                  alt={photo.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="luxury-hover-image h-full w-full object-cover transition duration-700"
-                />
-                <div className="luxury-hover-overlay absolute inset-0 bg-gradient-to-t from-[#020817]/95 via-[#020817]/10 to-transparent" />
-                <figcaption className="luxury-hover-content absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                  <p className="eyebrow mb-2 text-gold">{photo.eyebrow}</p>
-                  <h3 className="font-display text-2xl leading-tight text-blush-ink sm:text-3xl">
-                    {photo.title}
-                  </h3>
-                </figcaption>
+                <div className={activeTab === "event" ? "absolute inset-0" : "h-48 bg-black/30 p-2 sm:h-56"}>
+                  <img
+                    src={photo.image}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className={`luxury-hover-image h-full w-full transition duration-700 ${
+                      activeTab === "event" ? "object-cover" : "object-contain"
+                    }`}
+                  />
+                </div>
+                {activeTab === "event" ? (
+                  <>
+                    <div className="luxury-hover-overlay absolute inset-0 bg-gradient-to-t from-[#020817]/95 via-[#020817]/10 to-transparent" />
+                    <figcaption className="luxury-hover-content absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                      <p className="eyebrow mb-2 text-gold">{photo.eyebrow}</p>
+                      <h3 className="font-display text-2xl leading-tight text-blush-ink sm:text-3xl">
+                        {photo.title}
+                      </h3>
+                    </figcaption>
+                  </>
+                ) : (
+                  <figcaption className="border-t gold-divider px-4 py-4">
+                    <p className="eyebrow mb-1.5 text-gold">{photo.eyebrow}</p>
+                    <h3 className="font-display text-xl leading-tight text-blush-ink sm:text-2xl">
+                      {photo.title}
+                    </h3>
+                  </figcaption>
+                )}
               </figure>
             ))}
           </div>

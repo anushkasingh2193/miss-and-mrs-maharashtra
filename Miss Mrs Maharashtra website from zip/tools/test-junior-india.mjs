@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
+import { readFileSync } from "node:fs";
 
 const vite = await createServer({
   appType: "custom",
@@ -35,6 +36,9 @@ try {
   assert.match(emptyHtml, /Junior India 2026/, "the new gallery should identify the current Junior India event");
   assert.match(emptyHtml, /Event Gallery/, "the Junior India page should expose the event gallery tab");
   assert.match(emptyHtml, /Winners Gallery/, "the Junior India page should expose a separate winners gallery tab");
+  const pageSource = readFileSync(new URL("../src/pages/JuniorIndia.tsx", import.meta.url), "utf8");
+  assert.match(pageSource, /activeTab === "event" \? "object-cover" : "object-contain"/, "winner photographs should show their full composition without cropping");
+  assert.match(pageSource, /h-48 bg-black\/30 p-2 sm:h-56/, "winner cards should keep a compact image height");
   for (const item of juniorIndiaEventGallery) {
     assert.match(item.image, /^\/missmrs-assets\/junior-india\/event-2026\//, "Junior India event photographs should use the dedicated new-event asset directory");
   }
