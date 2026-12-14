@@ -118,6 +118,27 @@ export const juniorIndiaEventGallery = [
   },
 ] as const;
 
+export const juniorIndiaWinnersGallery = [
+  {
+    image: `${LOCAL}junior-india/winners-2026/winners-arrival-group.webp`,
+    eyebrow: "Together",
+    title: "Junior finalists and guests",
+    alt: "Junior India finalists pictured with event guests",
+  },
+  {
+    image: `${LOCAL}junior-india/winners-2026/winners-stage-group.webp`,
+    eyebrow: "Announcement",
+    title: "The winners on stage",
+    alt: "Junior India winners together with presenters during the stage announcement",
+  },
+  {
+    image: `${LOCAL}junior-india/winners-2026/winner-title-moment.webp`,
+    eyebrow: "Title moment",
+    title: "A proud Junior India moment",
+    alt: "Junior India titleholder pictured with event presenters on stage",
+  },
+] as const;
+
 export const navItems: Array<{ key: PageKey; label: string }> = [
   { key: "home", label: "Home" },
   { key: "about", label: "About" },

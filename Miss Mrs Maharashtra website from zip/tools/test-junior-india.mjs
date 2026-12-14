@@ -13,7 +13,7 @@ try {
   const juniorModule = await vite.ssrLoadModule("/src/pages/JuniorIndia.tsx").catch(() => null);
   assert.ok(juniorModule, "Junior India should have a dedicated page module");
 
-  const [{ pages }, { navItems, juniorIndiaEventGallery }] = await Promise.all([
+  const [{ pages }, { navItems, juniorIndiaEventGallery, juniorIndiaWinnersGallery }] = await Promise.all([
     vite.ssrLoadModule("/src/App.tsx"),
     vite.ssrLoadModule("/src/data/site.ts"),
   ]);
@@ -33,8 +33,20 @@ try {
   assert.equal(new Set(juniorIndiaEventGallery.map((item) => item.image)).size, 3, "the Junior India event gallery photographs should be unique");
   assert.equal((emptyHtml.match(/data-junior-event-photo="true"/g) ?? []).length, 3, "the Junior India page should render exactly three event photographs");
   assert.match(emptyHtml, /Junior India 2026/, "the new gallery should identify the current Junior India event");
+  assert.match(emptyHtml, /Event Gallery/, "the Junior India page should expose the event gallery tab");
+  assert.match(emptyHtml, /Winners Gallery/, "the Junior India page should expose a separate winners gallery tab");
   for (const item of juniorIndiaEventGallery) {
     assert.match(item.image, /^\/missmrs-assets\/junior-india\/event-2026\//, "Junior India event photographs should use the dedicated new-event asset directory");
+  }
+  assert.equal(juniorIndiaWinnersGallery.length, 3, "the Junior India winners gallery should expose three compact group photographs");
+  assert.equal(new Set(juniorIndiaWinnersGallery.map((item) => item.image)).size, 3, "the Junior India winners gallery photographs should be unique");
+  assert.equal(
+    juniorIndiaWinnersGallery.some((winner) => juniorIndiaEventGallery.some((event) => event.image === winner.image)),
+    false,
+    "the winners gallery should not reuse an event gallery photograph",
+  );
+  for (const item of juniorIndiaWinnersGallery) {
+    assert.match(item.image, /^\/missmrs-assets\/junior-india\/winners-2026\//, "Junior India winner photographs should use the dedicated winners asset directory");
   }
   assert.equal(
     (emptyHtml.match(/data-junior-contestant-card="true"/g) ?? []).length,
@@ -42,7 +54,7 @@ try {
     "the page should not render contestant cards before profiles are supplied",
   );
 
-  console.log("Junior India test passed: dedicated three-photo event gallery and contestant heading.");
+  console.log("Junior India test passed: separate event and winners galleries with unique photographs.");
 } finally {
   await vite.close();
 }

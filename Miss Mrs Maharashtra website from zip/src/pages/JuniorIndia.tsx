@@ -1,6 +1,12 @@
-import { juniorIndiaEventGallery, type PageKey } from "@/data/site";
+import { useState } from "react";
+import { juniorIndiaEventGallery, juniorIndiaWinnersGallery, type PageKey } from "@/data/site";
+
+type GalleryTab = "event" | "winners";
 
 export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
+  const [activeTab, setActiveTab] = useState<GalleryTab>("event");
+  const activeGallery = activeTab === "event" ? juniorIndiaEventGallery : juniorIndiaWinnersGallery;
+
   return (
     <>
       <section className="flex min-h-[42svh] items-center border-b gold-divider bg-[#020817] px-4 pt-20 text-center sm:px-6 sm:pt-24 lg:pt-28">
@@ -18,12 +24,50 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
             </h2>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {juniorIndiaEventGallery.map((photo) => (
+          <div className="mb-8 flex flex-wrap gap-2 border-b gold-divider" role="tablist" aria-label="Junior India galleries">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "event"}
+              aria-controls="junior-india-gallery-panel"
+              onClick={() => setActiveTab("event")}
+              className={`border-b-2 px-4 py-3 text-xs font-medium uppercase tracking-[0.18em] transition-colors sm:px-5 ${
+                activeTab === "event"
+                  ? "border-gold text-gold"
+                  : "border-transparent text-blush-ink/65 hover:text-blush-ink"
+              }`}
+            >
+              Event Gallery
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "winners"}
+              aria-controls="junior-india-gallery-panel"
+              onClick={() => setActiveTab("winners")}
+              className={`border-b-2 px-4 py-3 text-xs font-medium uppercase tracking-[0.18em] transition-colors sm:px-5 ${
+                activeTab === "winners"
+                  ? "border-gold text-gold"
+                  : "border-transparent text-blush-ink/65 hover:text-blush-ink"
+              }`}
+            >
+              Winners Gallery
+            </button>
+          </div>
+
+          <div
+            id="junior-india-gallery-panel"
+            role="tabpanel"
+            className={`grid gap-4 ${activeTab === "event" ? "md:grid-cols-2 xl:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3"}`}
+          >
+            {activeGallery.map((photo) => (
               <figure
                 key={photo.image}
-                data-junior-event-photo="true"
-                className="luxury-hover-card group relative aspect-[4/5] overflow-hidden border gold-divider bg-blush-wash"
+                data-junior-event-photo={activeTab === "event" ? "true" : undefined}
+                data-junior-winner-photo={activeTab === "winners" ? "true" : undefined}
+                className={`luxury-hover-card group relative overflow-hidden border gold-divider bg-blush-wash ${
+                  activeTab === "event" ? "aspect-[4/5]" : "h-52 sm:h-56 lg:h-60"
+                }`}
               >
                 <img
                   src={photo.image}
