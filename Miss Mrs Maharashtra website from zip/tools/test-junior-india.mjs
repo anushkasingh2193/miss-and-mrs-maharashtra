@@ -30,9 +30,9 @@ try {
   assert.match(emptyHtml, /<h1[^>]*>Meet Junior India Contestants<\/h1>/, "the page should show the centered contestant heading");
   assert.doesNotMatch(emptyHtml, /A new title begins/, "the previous hero eyebrow should be removed");
   assert.doesNotMatch(emptyHtml, /Contestant profiles are coming soon/, "the placeholder announcement should be removed");
-  assert.equal(juniorIndiaEventGallery.length, 9, "the Junior India event gallery should expose nine photographs");
-  assert.equal(new Set(juniorIndiaEventGallery.map((item) => item.image)).size, 9, "the Junior India event gallery photographs should be unique");
-  assert.equal((emptyHtml.match(/data-junior-event-photo="true"/g) ?? []).length, 9, "the Junior India page should render nine event photographs");
+  assert.equal(juniorIndiaEventGallery.length, 10, "the Junior India event gallery should expose ten photographs");
+  assert.equal(new Set(juniorIndiaEventGallery.map((item) => item.image)).size, 10, "the Junior India event gallery photographs should be unique");
+  assert.equal((emptyHtml.match(/data-junior-event-photo="true"/g) ?? []).length, 10, "the Junior India page should render ten event photographs");
   assert.match(emptyHtml, /Junior India 2026/, "the new gallery should identify the current Junior India event");
   assert.match(emptyHtml, /Event Gallery/, "the Junior India page should expose the event gallery tab");
   assert.match(emptyHtml, /Winners Gallery/, "the Junior India page should expose a separate winners gallery tab");
