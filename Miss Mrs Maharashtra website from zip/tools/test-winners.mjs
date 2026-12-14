@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
+import { readFileSync } from "node:fs";
 
 const expectedSeasonPortraits = [
   [
@@ -143,6 +144,7 @@ try {
   );
 
   const html = renderToStaticMarkup(createElement(Winners, { navigate: () => {} }));
+  const pageSource = readFileSync(new URL("../src/pages/Winners.tsx", import.meta.url), "utf8");
 
   assert.equal((html.match(/data-winner-category-tab="true"/g) ?? []).length, 2, "two winner category tabs should render");
   assert.equal((html.match(/data-winner-season-tab="true"/g) ?? []).length, 4, "the default Miss category should render four season tabs");
@@ -169,6 +171,8 @@ try {
   assert.doesNotMatch(html, /data-winners-hero="full-bleed"/, "the former layered full-bleed hero should not render");
   assert.doesNotMatch(html, /Miss Supraglobal/, "the Maharashtra category tabs should not mix in the companion crown pathway");
   assert.doesNotMatch(html, /View full season|Featured titleholders|M&amp;M gallery|Featured frame/, "removed archive sections should not render");
+  assert.match(pageSource, /showFullSeasonPhoto \? "aspect-\[4\/3\]" : "aspect-\[3\/4\]"/, "Season 4 winner cards should use a landscape frame for the full event photographs");
+  assert.match(pageSource, /showFullSeasonPhoto \? "object-contain p-1\.5 sm:p-2"/, "Season 4 winner photographs should remain fully visible without cropping");
 
   console.log("Winners gallery test passed: separate Miss and Mrs tabs with category-specific seasons.");
 } finally {

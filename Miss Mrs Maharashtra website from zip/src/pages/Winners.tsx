@@ -13,6 +13,7 @@ export function Winners(_: { navigate: (page: PageKey) => void }) {
   const [activeSeason, setActiveSeason] = useState(0);
   const categorySeasons = winnerSeasonGroups.filter((season) => season.eyebrow === activeCategory);
   const selectedSeason = categorySeasons[activeSeason] ?? categorySeasons[0] ?? winnerSeasonGroups[0];
+  const showFullSeasonPhoto = selectedSeason.title === "Season 4 Winners";
 
   const selectCategory = (category: WinnerCategory) => {
     setActiveCategory(category);
@@ -145,13 +146,20 @@ export function Winners(_: { navigate: (page: PageKey) => void }) {
                     key={image}
                     type="button"
                     data-winner-portrait="true"
+                    data-full-frame-photo={showFullSeasonPhoto ? "true" : undefined}
                     onClick={() => setLightbox({ image, name, placement })}
-                    className="group luxury-hover-card relative aspect-[3/4] overflow-hidden border gold-divider bg-blush-wash text-left focus:outline-none focus:ring-2 focus:ring-blush-accent"
+                    className={cn(
+                      "group luxury-hover-card relative overflow-hidden border gold-divider bg-[#020817] text-left focus:outline-none focus:ring-2 focus:ring-blush-accent",
+                      showFullSeasonPhoto ? "aspect-[4/3]" : "aspect-[3/4]",
+                    )}
                   >
                     <img
                       src={image}
                       alt={`${name}, ${placement}, ${selectedSeason.eyebrow} ${selectedSeason.title}`}
-                      className="luxury-hover-image h-full w-full object-cover object-[50%_6%] transition duration-700"
+                      className={cn(
+                        "luxury-hover-image h-full w-full transition duration-700",
+                        showFullSeasonPhoto ? "object-contain p-1.5 sm:p-2" : "object-cover object-[50%_6%]",
+                      )}
                       loading="lazy"
                       decoding="async"
                     />
