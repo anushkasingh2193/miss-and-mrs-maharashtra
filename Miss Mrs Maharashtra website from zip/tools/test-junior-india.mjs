@@ -30,15 +30,16 @@ try {
   assert.match(emptyHtml, /<h1[^>]*>Meet Junior India Contestants<\/h1>/, "the page should show the centered contestant heading");
   assert.doesNotMatch(emptyHtml, /A new title begins/, "the previous hero eyebrow should be removed");
   assert.doesNotMatch(emptyHtml, /Contestant profiles are coming soon/, "the placeholder announcement should be removed");
-  assert.equal(juniorIndiaEventGallery.length, 3, "the Junior India event gallery should expose exactly three photographs");
-  assert.equal(new Set(juniorIndiaEventGallery.map((item) => item.image)).size, 3, "the Junior India event gallery photographs should be unique");
-  assert.equal((emptyHtml.match(/data-junior-event-photo="true"/g) ?? []).length, 3, "the Junior India page should render exactly three event photographs");
+  assert.equal(juniorIndiaEventGallery.length, 9, "the Junior India event gallery should expose nine photographs");
+  assert.equal(new Set(juniorIndiaEventGallery.map((item) => item.image)).size, 9, "the Junior India event gallery photographs should be unique");
+  assert.equal((emptyHtml.match(/data-junior-event-photo="true"/g) ?? []).length, 9, "the Junior India page should render nine event photographs");
   assert.match(emptyHtml, /Junior India 2026/, "the new gallery should identify the current Junior India event");
   assert.match(emptyHtml, /Event Gallery/, "the Junior India page should expose the event gallery tab");
   assert.match(emptyHtml, /Winners Gallery/, "the Junior India page should expose a separate winners gallery tab");
   const pageSource = readFileSync(new URL("../src/pages/JuniorIndia.tsx", import.meta.url), "utf8");
-  assert.match(pageSource, /activeTab === "event" \? "object-cover" : "object-contain"/, "winner photographs should show their full composition without cropping");
-  assert.match(pageSource, /h-48 bg-black\/30 p-2 sm:h-56/, "winner cards should keep a compact image height");
+  assert.match(pageSource, /aspect-\[4\/3\] bg-black\/30/, "gallery cards should use a compact landscape frame");
+  assert.match(pageSource, /h-full w-full object-contain/, "all Junior India photographs should show their full composition without cropping");
+  assert.doesNotMatch(pageSource, /object-cover/, "Junior India gallery photographs should never be cropped");
   for (const item of juniorIndiaEventGallery) {
     assert.match(item.image, /^\/missmrs-assets\/junior-india\/event-2026\//, "Junior India event photographs should use the dedicated new-event asset directory");
   }

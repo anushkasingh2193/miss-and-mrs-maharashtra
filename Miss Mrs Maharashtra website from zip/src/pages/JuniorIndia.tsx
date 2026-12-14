@@ -58,46 +58,30 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
           <div
             id="junior-india-gallery-panel"
             role="tabpanel"
-            className={`grid gap-4 ${activeTab === "event" ? "md:grid-cols-2 xl:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3"}`}
+            className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3"
           >
             {activeGallery.map((photo) => (
               <figure
                 key={photo.image}
                 data-junior-event-photo={activeTab === "event" ? "true" : undefined}
                 data-junior-winner-photo={activeTab === "winners" ? "true" : undefined}
-                className={`luxury-hover-card group relative overflow-hidden border gold-divider bg-blush-wash ${
-                  activeTab === "event" ? "aspect-[4/5]" : "flex flex-col bg-[#050914]"
-                }`}
+                className="luxury-hover-card group flex min-w-0 flex-col overflow-hidden border gold-divider bg-[#050914]"
               >
-                <div className={activeTab === "event" ? "absolute inset-0" : "h-48 bg-black/30 p-2 sm:h-56"}>
+                <div className="aspect-[4/3] bg-black/30 p-1.5 sm:p-2">
                   <img
                     src={photo.image}
                     alt={photo.alt}
                     loading="lazy"
                     decoding="async"
-                    className={`luxury-hover-image h-full w-full transition duration-700 ${
-                      activeTab === "event" ? "object-cover" : "object-contain"
-                    }`}
+                    className="h-full w-full object-contain transition duration-500 group-hover:brightness-105"
                   />
                 </div>
-                {activeTab === "event" ? (
-                  <>
-                    <div className="luxury-hover-overlay absolute inset-0 bg-gradient-to-t from-[#020817]/95 via-[#020817]/10 to-transparent" />
-                    <figcaption className="luxury-hover-content absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                      <p className="eyebrow mb-2 text-gold">{photo.eyebrow}</p>
-                      <h3 className="font-display text-2xl leading-tight text-blush-ink sm:text-3xl">
-                        {photo.title}
-                      </h3>
-                    </figcaption>
-                  </>
-                ) : (
-                  <figcaption className="border-t gold-divider px-4 py-4">
-                    <p className="eyebrow mb-1.5 text-gold">{photo.eyebrow}</p>
-                    <h3 className="font-display text-xl leading-tight text-blush-ink sm:text-2xl">
-                      {photo.title}
-                    </h3>
-                  </figcaption>
-                )}
+                <figcaption className="border-t gold-divider px-3 py-3 sm:px-4 sm:py-4">
+                  <p className="eyebrow mb-1 text-gold sm:mb-1.5">{photo.eyebrow}</p>
+                  <h3 className="font-display text-base leading-tight text-blush-ink sm:text-xl lg:text-2xl">
+                    {photo.title}
+                  </h3>
+                </figcaption>
               </figure>
             ))}
           </div>

@@ -99,10 +99,28 @@ export const juniorIndiaContestants: JuniorIndiaContestant[] = [];
 
 export const juniorIndiaEventGallery = [
   {
+    image: `${LOCAL}junior-india/event-2026/organizers-arrival.webp`,
+    eyebrow: "Organisers",
+    title: "The team behind the stage",
+    alt: "Junior India organisers and event leaders together before the programme",
+  },
+  {
+    image: `${LOCAL}junior-india/event-2026/judges-and-leadership.webp`,
+    eyebrow: "Judges & guests",
+    title: "An evening of shared purpose",
+    alt: "Junior India judges, organisers and invited guests at the event",
+  },
+  {
     image: `${LOCAL}junior-india/event-2026/junior-finalists-arrival.webp`,
     eyebrow: "Arrival",
     title: "Junior India finalists",
     alt: "Junior India finalists arriving together at the 2026 event",
+  },
+  {
+    image: `${LOCAL}junior-india/event-2026/junior-family-moment.webp`,
+    eyebrow: "Together",
+    title: "Young guests at the celebration",
+    alt: "Junior India children and guests together with an event organiser",
   },
   {
     image: `${LOCAL}junior-india/event-2026/junior-stage-spotlight.webp`,
@@ -111,10 +129,28 @@ export const juniorIndiaEventGallery = [
     alt: "Junior India finalist in a stage spotlight during the 2026 event",
   },
   {
+    image: `${LOCAL}junior-india/event-2026/junior-stage-team.webp`,
+    eyebrow: "Guidance",
+    title: "Supporting the next generation",
+    alt: "Junior India organisers guiding young finalists during the stage programme",
+  },
+  {
+    image: `${LOCAL}junior-india/event-2026/junior-stage-conversation.webp`,
+    eyebrow: "Stage moment",
+    title: "Junior India in conversation",
+    alt: "Junior India children with the hosts and organisers on stage",
+  },
+  {
     image: `${LOCAL}junior-india/event-2026/junior-stage-together.webp`,
     eyebrow: "Finale",
     title: "The next generation",
     alt: "Junior India finalists together on stage during the 2026 finale",
+  },
+  {
+    image: `${LOCAL}junior-india/event-2026/finale-event-team.webp`,
+    eyebrow: "Event team",
+    title: "The people behind the celebration",
+    alt: "Junior India organisers and event guests together after the finale",
   },
 ] as const;
 
