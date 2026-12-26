@@ -485,10 +485,10 @@ export const values = [
 ];
 
 export const archive = [
-  { no: "I", title: "Backstage calm", image: gallery[0] },
-  { no: "II", title: "Runway light", image: stock.runway },
-  { no: "III", title: "Coronation night", image: gallery[4] },
-  { no: "IV", title: "Titleholder portrait", image: gallery[1] },
+  { no: "I", title: "Crowning moments", image: gallery[0], video: `${LOCAL}archive-videos/archive-01.mp4`, poster: `${LOCAL}archive-videos/archive-01-poster.jpg` },
+  { no: "II", title: "Behind the scenes", image: stock.runway, video: `${LOCAL}archive-videos/archive-02.mp4`, poster: `${LOCAL}archive-videos/archive-02-poster.jpg` },
+  { no: "III", title: "Winner celebrations", image: gallery[4], video: `${LOCAL}archive-videos/archive-03.mp4`, poster: `${LOCAL}archive-videos/archive-03-poster.jpg` },
+  { no: "IV", title: "On-stage energy", image: gallery[1], video: `${LOCAL}archive-videos/archive-04.mp4`, poster: `${LOCAL}archive-videos/archive-04-poster.jpg` },
 ];
 
 export const scoring = [

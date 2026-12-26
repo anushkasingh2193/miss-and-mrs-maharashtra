@@ -66,3 +66,30 @@ export function ImageTile({ image, title, meta, body, position = "50% 8%", class
     </div>
   );
 }
+
+export function VideoTile({ video, poster, title, meta, body, className = "" }: { video: string; poster: string; title: string; meta?: string; body?: string; className?: string }) {
+  return (
+    <div className={cn("group reveal image-card luxury-hover-card overflow-hidden bg-blush-wash", className)}>
+      <div className="image-clip luxury-hover-media aspect-[4/5] overflow-hidden bg-[#020817]">
+        <video
+          className="image-settle luxury-hover-image h-full w-full object-cover"
+          src={video}
+          poster={poster}
+          controls
+          preload="metadata"
+          playsInline
+          aria-label={title}
+        />
+        <div className="luxury-hover-overlay pointer-events-none absolute inset-0 bg-gradient-to-t from-[#020817]/72 via-transparent to-transparent opacity-85" />
+      </div>
+      <div className="luxury-hover-content border border-t-0 hairline bg-blush-page p-6">
+        <h3 className="luxury-hover-title font-display text-2xl">{title}</h3>
+        {meta ? <p className="mt-2 text-xs uppercase tracking-[.2em] text-blush-muted">{meta}</p> : null}
+        {body ? <p className="mt-4 text-sm leading-7 text-blush-body">{body}</p> : null}
+        <span className="luxury-hover-arrow mt-5 text-blush-accent" aria-hidden="true">
+          <ArrowRight size={15} />
+        </span>
+      </div>
+    </div>
+  );
+}

@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { archive, imageRoles, type PageKey } from "@/data/site";
-import { ImageTile, Section, SectionHeader } from "@/components/Section";
+import { ImageTile, Section, SectionHeader, VideoTile } from "@/components/Section";
 
 const leadershipCards = [
   {
@@ -142,10 +142,14 @@ export function About({ navigate }: { navigate: (page: PageKey) => void }) {
       </Section>
 
       <Section className="cinematic-band">
-        <SectionHeader eyebrow="Archive" title="Four frames from the pageant floor." />
+        <SectionHeader eyebrow="Archive" title="Four moments from the pageant floor." />
         <div className="grid gap-5 md:grid-cols-4">
           {archive.map((item) => (
-            <ImageTile key={item.no} image={item.image} title={item.title} meta={`Frame ${item.no}`} />
+            item.video && item.poster ? (
+              <VideoTile key={item.no} video={item.video} poster={item.poster} title={item.title} meta={`Clip ${item.no}`} />
+            ) : (
+              <ImageTile key={item.no} image={item.image} title={item.title} meta={`Frame ${item.no}`} />
+            )
           ))}
         </div>
       </Section>
