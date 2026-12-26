@@ -76,7 +76,7 @@ export function Categories({ navigate }: { navigate: (page: PageKey) => void }) 
               data-category-card="true"
               className="luxury-hover-card reveal flex h-full min-w-0 flex-col overflow-hidden border gold-divider bg-[#020817]/82"
             >
-              <div className="luxury-hover-media relative aspect-[4/5] overflow-hidden bg-[#061122] md:aspect-[16/9]">
+              <div className="luxury-hover-media relative aspect-[4/5] overflow-hidden bg-[#061122]">
                 <img
                   src={item.image}
                   alt={`${item.title} category`}
