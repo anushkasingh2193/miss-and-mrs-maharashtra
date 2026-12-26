@@ -143,8 +143,8 @@ export function Home({ navigate }: { navigate: (page: PageKey) => void }) {
           </video>
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_56%,rgba(2,8,23,.08),rgba(2,8,23,.48)_52%,rgba(2,8,23,.72)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#061122]/62 to-transparent" />
-          <div id="hero-copy" className="content-wrap relative z-10 flex h-full items-center justify-center px-[clamp(20px,4vw,42px)] text-center will-change-transform">
-            <div className="max-w-2xl translate-y-10 text-white sm:translate-y-14">
+          <div id="hero-copy" className="content-wrap hero-copy relative z-10 flex h-full items-center justify-center px-[clamp(20px,4vw,42px)] text-center will-change-transform">
+            <div className="hero-copy__inner max-w-2xl text-white">
               <h1 className="hero-title text-white drop-shadow-[0_18px_50px_rgba(0,0,0,.5)]" aria-label="Own the stage.">
                 {["Own", "the", "stage."].map((word, index) => (
                   <span key={`${word}-${index}`} className="hero-word-reveal" style={{ animationDelay: `${220 + index * 95}ms` }}>{word}</span>
