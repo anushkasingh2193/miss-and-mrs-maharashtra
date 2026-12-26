@@ -453,6 +453,13 @@ export const categories = [
     pathway: "Mrs. India Supranational and Women of the Universe",
     bg: imageRoles.titleMrs,
   },
+  {
+    key: "junior-india",
+    title: "Junior India",
+    who: "A dedicated stage for young talent to grow in confidence and creativity.",
+    pathway: "Junior India title and stage experience",
+    bg: imageRoles.juniorIndiaCategory,
+  },
 ] as const;
 
 export const pillars = [
