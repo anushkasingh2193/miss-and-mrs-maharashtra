@@ -17,25 +17,6 @@ const leadershipCards = [
   },
 ];
 
-const platformPillars = [
-  {
-    title: "What it is",
-    body: "Auditions, grooming, runway and a professional finale.",
-  },
-  {
-    title: "Who it is for",
-    body: "Miss and Mrs. applicants across Maharashtra.",
-  },
-  {
-    title: "What you receive",
-    body: "Mentorship, styling, stage training and a portfolio.",
-  },
-  {
-    title: "Where it leads",
-    body: "A titleholder year and national opportunities.",
-  },
-];
-
 export function About({ navigate }: { navigate: (page: PageKey) => void }) {
   return (
     <div className="home-cinema">
@@ -104,18 +85,6 @@ export function About({ navigate }: { navigate: (page: PageKey) => void }) {
               Our work brings together mentoring, grooming, runway, styling, voice, interview and portfolio preparation. After the crown, titleholders continue into a year of public appearances and national platform consideration.
             </p>
           </div>
-        </div>
-      </Section>
-
-      <Section className="cinematic-band">
-        <SectionHeader eyebrow="Platform" title="Clear purpose. Real preparation." />
-        <div className="grid gap-1 bg-blush-ink/10 md:grid-cols-4">
-          {platformPillars.map((pillar) => (
-            <article key={pillar.title} className="reveal bg-[#061122]/78 p-7 transition hover:bg-[#11100c]">
-              <h3 className="font-display text-3xl text-blush-ink">{pillar.title}</h3>
-              <p className="mt-5 text-sm leading-7 text-blush-body">{pillar.body}</p>
-            </article>
-          ))}
         </div>
       </Section>
 
