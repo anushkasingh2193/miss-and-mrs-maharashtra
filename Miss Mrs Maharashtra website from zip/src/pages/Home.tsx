@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { archive, imageRoles, interestCities, pillars, stats, type PageKey } from "@/data/site";
+import { archive, imageRoles, interestCities, stats, type PageKey } from "@/data/site";
 import { useHomeMotion } from "@/hooks/useHomeMotion";
 import { Section, SectionHeader, VideoTile } from "@/components/Section";
 import { JuniorIndiaCampaign } from "@/components/JuniorIndiaCampaign";
@@ -163,26 +163,6 @@ export function Home({ navigate }: { navigate: (page: PageKey) => void }) {
         </div>
       </section>
 
-      <Section className="cinematic-band">
-        <div data-home-section>
-          <SectionHeader eyebrow="Archive" title="Four moments from the pageant floor." />
-          <div className="grid gap-5 md:grid-cols-4">
-            {archive.map((item) => (
-              <VideoTile
-                key={item.no}
-                video={item.video}
-                poster={item.poster}
-                title={item.title}
-                meta={`Clip ${item.no}`}
-                autoPlay
-                muted
-                loop
-              />
-            ))}
-          </div>
-        </div>
-      </Section>
-
       <Section id="stats-film" className="cinematic-band !py-0">
         <div data-home-section>
           <div className="stat-strip grid md:grid-cols-4">
@@ -261,21 +241,19 @@ export function Home({ navigate }: { navigate: (page: PageKey) => void }) {
 
       <Section className="finalist-benefits-section cinematic-band gold-lift">
         <div data-home-section>
-          <SectionHeader eyebrow="The crown pathway" title="What finalists receive." />
-          <div className="finalist-benefits-grid reveal grid overflow-hidden md:grid-cols-2 xl:grid-cols-4">
-            {pillars.map((pillar) => (
-              <article key={pillar.title} className="finalist-benefit-card group flex min-w-0 flex-col bg-[#061122]">
-                <div className="finalist-benefit-media relative aspect-[4/3] overflow-hidden">
-                  <img src={encodeURI(pillar.bg)} alt={pillar.title} className="finalist-benefit-image h-full w-full object-cover transition duration-700" style={{ objectPosition: pillar.position }} loading="lazy" decoding="async" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#061122]/72 via-transparent to-[#020817]/10" />
-                  <div className="absolute inset-x-0 bottom-0 px-6 pb-5 text-[10px] uppercase tracking-[.22em] text-white/78">{pillar.caption}</div>
-                </div>
-                <div className="finalist-benefit-content flex flex-1 flex-col p-6 lg:p-7">
-                  <h3 className="font-display text-[clamp(1.9rem,2.25vw,2.5rem)] leading-[1.05] text-blush-ink">{pillar.title}</h3>
-                  <div className="mt-5 h-px w-10 bg-blush-accent/80 transition-all duration-500 group-hover:w-20" aria-hidden="true" />
-                  <p className="mt-5 max-w-[32ch] text-sm leading-6 text-blush-body">{pillar.body}</p>
-                </div>
-              </article>
+          <SectionHeader eyebrow="Archive" title="Four moments from the pageant floor." />
+          <div className="grid gap-5 md:grid-cols-4">
+            {archive.map((item) => (
+              <VideoTile
+                key={item.no}
+                video={item.video}
+                poster={item.poster}
+                title={item.title}
+                meta={`Clip ${item.no}`}
+                autoPlay
+                muted
+                loop
+              />
             ))}
           </div>
         </div>
