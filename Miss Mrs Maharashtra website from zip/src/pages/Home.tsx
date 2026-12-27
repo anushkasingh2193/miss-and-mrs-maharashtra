@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { imageRoles, interestCities, pillars, stats, type PageKey } from "@/data/site";
+import { archive, imageRoles, interestCities, pillars, stats, type PageKey } from "@/data/site";
 import { useHomeMotion } from "@/hooks/useHomeMotion";
-import { Section, SectionHeader } from "@/components/Section";
+import { Section, SectionHeader, VideoTile } from "@/components/Section";
 import { JuniorIndiaCampaign } from "@/components/JuniorIndiaCampaign";
 import { SeasonFourReveal } from "@/components/SeasonFourReveal";
 import ImageGallery from "@/components/ui/image-gallery";
@@ -162,6 +162,26 @@ export function Home({ navigate }: { navigate: (page: PageKey) => void }) {
           </div>
         </div>
       </section>
+
+      <Section className="cinematic-band">
+        <div data-home-section>
+          <SectionHeader eyebrow="Archive" title="Four moments from the pageant floor." />
+          <div className="grid gap-5 md:grid-cols-4">
+            {archive.map((item) => (
+              <VideoTile
+                key={item.no}
+                video={item.video}
+                poster={item.poster}
+                title={item.title}
+                meta={`Clip ${item.no}`}
+                autoPlay
+                muted
+                loop
+              />
+            ))}
+          </div>
+        </div>
+      </Section>
 
       <Section id="stats-film" className="cinematic-band !py-0">
         <div data-home-section>

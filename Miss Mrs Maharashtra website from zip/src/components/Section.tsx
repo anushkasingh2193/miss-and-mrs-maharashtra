@@ -67,7 +67,7 @@ export function ImageTile({ image, title, meta, body, position = "50% 8%", class
   );
 }
 
-export function VideoTile({ video, poster, title, meta, body, className = "" }: { video: string; poster: string; title: string; meta?: string; body?: string; className?: string }) {
+export function VideoTile({ video, poster, title, meta, body, className = "", autoPlay = false, muted = false, loop = false, controls = true }: { video: string; poster: string; title: string; meta?: string; body?: string; className?: string; autoPlay?: boolean; muted?: boolean; loop?: boolean; controls?: boolean }) {
   return (
     <div className={cn("group reveal image-card luxury-hover-card overflow-hidden bg-blush-wash", className)}>
       <div className="image-clip luxury-hover-media aspect-[4/5] overflow-hidden bg-[#020817]">
@@ -75,7 +75,10 @@ export function VideoTile({ video, poster, title, meta, body, className = "" }: 
           className="image-settle luxury-hover-image h-full w-full object-cover"
           src={video}
           poster={poster}
-          controls
+          autoPlay={autoPlay}
+          muted={muted}
+          loop={loop}
+          controls={controls}
           preload="metadata"
           playsInline
           aria-label={title}
