@@ -136,7 +136,7 @@ export function Winners(_: { navigate: (page: PageKey) => void }) {
               </p>
             </div>
 
-            <div className="winner-season-portrait-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="winner-season-portrait-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
               {selectedSeason.images.map((image, idx) => {
                 const name = selectedSeason.names?.[idx] ?? `Portrait ${String(idx + 1).padStart(2, "0")}`;
                 const placement = selectedSeason.placements?.[idx] ?? selectedSeason.eyebrow;
@@ -150,7 +150,7 @@ export function Winners(_: { navigate: (page: PageKey) => void }) {
                     onClick={() => setLightbox({ image, name, placement })}
                     className={cn(
                       "group luxury-hover-card relative overflow-hidden border gold-divider bg-[#020817] text-left focus:outline-none focus:ring-2 focus:ring-blush-accent",
-                      showFullSeasonPhoto ? "aspect-[4/3]" : "aspect-[3/4]",
+                      showFullSeasonPhoto ? "aspect-[2/3]" : "aspect-[3/4]",
                     )}
                   >
                     <img
@@ -158,15 +158,15 @@ export function Winners(_: { navigate: (page: PageKey) => void }) {
                       alt={`${name}, ${placement}, ${selectedSeason.eyebrow} ${selectedSeason.title}`}
                       className={cn(
                         "luxury-hover-image h-full w-full transition duration-700",
-                        showFullSeasonPhoto ? "object-contain p-1.5 sm:p-2" : "object-cover object-[50%_6%]",
+                        showFullSeasonPhoto ? "object-contain" : "object-cover object-[50%_6%]",
                       )}
                       loading="lazy"
                       decoding="async"
                     />
                     <div className="luxury-hover-overlay absolute inset-0 bg-gradient-to-t from-[#020817]/95 via-[#020817]/10 to-transparent" />
                     <span className="luxury-hover-content absolute inset-x-5 bottom-5">
-                      <span className="block text-[10px] uppercase tracking-[.24em] text-blush-accent">{placement}</span>
-                      <span className="mt-2 block font-display text-2xl leading-tight text-white sm:text-[1.7rem]">{name}</span>
+                      <span className="block max-w-[92%] text-[10px] uppercase leading-[1.35] tracking-[.2em] text-blush-accent">{placement}</span>
+                      <span className="mt-2 block font-display text-2xl leading-tight text-white sm:text-[1.6rem]">{name}</span>
                     </span>
                   </button>
                 );
