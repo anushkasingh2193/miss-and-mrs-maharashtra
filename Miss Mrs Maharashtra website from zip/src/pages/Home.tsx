@@ -89,7 +89,7 @@ export function HomeCategorySelector({ navigate }: { navigate: (page: PageKey) =
               ))}
             </dl>
             <span className="luxury-hover-arrow mt-5 inline-flex items-center gap-2 text-[10px] uppercase tracking-[.2em] text-blush-accent">
-              Explore {category.title} <ArrowRight size={15} aria-hidden="true" />
+              {category.key === "junior-india" ? "Meet the winners" : `Explore ${category.title}`} <ArrowRight size={15} aria-hidden="true" />
             </span>
           </div>
         </button>

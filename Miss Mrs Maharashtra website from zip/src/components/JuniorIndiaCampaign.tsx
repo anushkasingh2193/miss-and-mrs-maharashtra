@@ -98,7 +98,7 @@ export function JuniorIndiaCampaignContent({
             <span>A New Legacy.</span>
           </motion.h2>
           <button type="button" onClick={onExplore} className="junior-campaign__cta">
-            Explore Junior India <ArrowRight size={16} aria-hidden="true" />
+            Meet Junior India winners <ArrowRight size={16} aria-hidden="true" />
           </button>
         </motion.div>
 
