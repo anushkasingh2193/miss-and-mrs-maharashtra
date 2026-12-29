@@ -45,6 +45,7 @@ export function About({ navigate }: { navigate: (page: PageKey) => void }) {
                     <img
                       src={leader.image}
                       alt={`${leader.name}, ${leader.role} of Miss and Mrs Maharashtra`}
+                      data-skeleton-image
                       className="h-full w-full object-cover"
                       style={{ objectPosition: leader.position }}
                       loading="eager"
@@ -98,6 +99,7 @@ export function About({ navigate }: { navigate: (page: PageKey) => void }) {
             <img
               src="/missmrs-assets/curated/zoya-founder-profile.png"
               alt="Zoya Siraj Sheikh, Founder and Chairperson"
+              data-skeleton-image
               className="absolute inset-y-0 h-full max-w-none"
               style={{ transform: "translateX(-5.1%)" }}
               loading="lazy"

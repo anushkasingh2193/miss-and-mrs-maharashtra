@@ -26,6 +26,7 @@ export function Hero({ eyebrow, title, body, image }: { eyebrow: string; title: 
       <img
         src={image}
         alt=""
+        data-skeleton-image
         className="absolute inset-0 h-full w-full object-cover object-[50%_8%] opacity-70"
         loading="eager"
         decoding="async"
@@ -48,6 +49,7 @@ export function ImageTile({ image, title, meta, body, position = "50% 8%", class
         <img
           src={image}
           alt={title}
+          data-skeleton-image
           className="image-settle luxury-hover-image h-full w-full object-cover"
           style={{ objectPosition: position }}
           loading="lazy"

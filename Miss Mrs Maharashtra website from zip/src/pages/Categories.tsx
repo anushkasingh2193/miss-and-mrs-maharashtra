@@ -80,6 +80,7 @@ export function Categories({ navigate }: { navigate: (page: PageKey) => void }) 
                 <img
                   src={item.image}
                   alt={`${item.title} category`}
+                  data-skeleton-image
                   className="luxury-hover-image h-full w-full object-cover transition duration-700"
                   style={{ objectPosition: item.position }}
                   loading="lazy"

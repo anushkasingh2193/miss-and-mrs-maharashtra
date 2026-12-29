@@ -22,7 +22,7 @@ export function Layout({ page, navigate, children }: { page: PageKey; navigate: 
       <header className="site-header sticky top-0 z-50 border-b gold-divider backdrop-blur-2xl">
         <div className="content-wrap flex min-h-[var(--header-height)] items-center gap-5 px-[clamp(18px,3.6vw,38px)]">
           <button onClick={() => go("home")} className="site-logo mr-auto text-left text-blush-ink transition hover:text-blush-hover" aria-label="Go to home page">
-            <img className="site-logo-mark" src="/brand/miss-mrs-maharashtra-mark.jpg" alt="" width="192" height="192" />
+            <img className="site-logo-mark" src="/brand/miss-mrs-maharashtra-mark.jpg" alt="" width="192" height="192" data-skeleton-image />
             <span className="site-logo-copy">
               <span className="site-logo-kicker">MISS &amp; MRS.</span>
               <span className="site-logo-word">MAHARASHTRA</span>
@@ -44,12 +44,18 @@ export function Layout({ page, navigate, children }: { page: PageKey; navigate: 
               Next season <ArrowRight size={15} />
             </button>
           ) : null}
-          <button className="lg:hidden" onClick={() => setMenu((v) => !v)} aria-label="Toggle menu">
+          <button
+            className="lg:hidden"
+            onClick={() => setMenu((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={menu}
+            data-mobile-menu-trigger
+          >
             {menu ? <X /> : <Menu />}
           </button>
         </div>
         {menu ? (
-          <div className="border-t gold-divider bg-blush-page/98 px-5 py-4 lg:hidden">
+          <div data-mobile-menu className="border-t gold-divider bg-blush-page/98 px-5 py-4 lg:hidden">
             <div className="grid gap-3">
               {[...navItems, { key: "register" as PageKey, label: "Register" }].map((item) => (
                 <button key={item.key} onClick={() => go(item.key)} className={cn("py-3 text-left text-sm uppercase leading-7 tracking-[.18em] text-blush-body", page === item.key && "text-blush-accent")}>
@@ -85,7 +91,7 @@ export function Layout({ page, navigate, children }: { page: PageKey; navigate: 
         <div className="content-wrap relative z-10 grid gap-10 py-12 md:grid-cols-[1.2fr_.7fr_.7fr_1fr]">
           <div>
             <div className="flex items-center gap-4 text-blush-accent">
-              <img className="footer-logo-mark" src="/brand/miss-mrs-maharashtra-mark.jpg" alt="" width="192" height="192" loading="lazy" />
+              <img className="footer-logo-mark" src="/brand/miss-mrs-maharashtra-mark.jpg" alt="" width="192" height="192" loading="lazy" data-skeleton-image />
               <span className="text-xs uppercase tracking-[.28em]">Miss & Mrs.</span>
             </div>
             <div className="mt-4 font-display text-4xl leading-none text-blush-ink">Maharashtra</div>

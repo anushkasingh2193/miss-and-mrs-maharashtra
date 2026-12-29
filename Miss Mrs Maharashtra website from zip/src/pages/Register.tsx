@@ -136,6 +136,7 @@ export function Register(_: { navigate: (page: PageKey) => void }) {
                   key={item.key}
                   type="button"
                   onClick={() => { setCat(item.key); setErrors({}); }}
+                  data-motion-toggle
                   className={cn(
                     "register-choice-card text-left transition focus:outline-none focus:ring-2 focus:ring-blush-accent",
                     cat === item.key && "is-selected",
@@ -222,7 +223,7 @@ export function Register(_: { navigate: (page: PageKey) => void }) {
                 {errors.consent ? <p className="text-sm text-blush-accent">{errors.consent}</p> : null}
               </div>
 
-              <button type="submit" className="gold-cta mt-9 px-8 py-4 text-xs uppercase tracking-[.24em]">
+              <button type="submit" data-progress-button data-hold-confirm className="gold-cta mt-9 px-8 py-4 text-xs uppercase tracking-[.24em]">
                 Submit interest form
               </button>
         </form>

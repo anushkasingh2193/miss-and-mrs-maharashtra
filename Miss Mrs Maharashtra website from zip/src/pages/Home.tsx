@@ -69,6 +69,7 @@ export function HomeCategorySelector({ navigate }: { navigate: (page: PageKey) =
           <img
             src={category.image}
             alt={`${category.title} category`}
+            data-skeleton-image
             className="luxury-hover-image h-full w-full object-cover transition duration-700"
             style={{ objectPosition: category.imagePosition }}
             loading="lazy"
@@ -175,7 +176,7 @@ export function Home({ navigate }: { navigate: (page: PageKey) => void }) {
           </div>
           <div className="grid gap-12 px-[clamp(0px,4vw,56px)] py-[clamp(48px,7vw,96px)] lg:grid-cols-[1fr_.9fr] lg:items-center">
             <div className="reveal relative mx-auto aspect-[5/4] w-full max-w-[700px] overflow-hidden bg-[#061122] shadow-[0_34px_110px_rgba(0,0,0,.3)]">
-              <img src={imageRoles.brandProof} alt="Miss and Mrs Maharashtra crowned contestants on stage" className="h-full w-full object-cover object-[50%_20%]" loading="lazy" />
+              <img src={imageRoles.brandProof} alt="Miss and Mrs Maharashtra crowned contestants on stage" data-skeleton-image className="h-full w-full object-cover object-[50%_20%]" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#020817]/82 via-[#020817]/10 to-transparent" />
               <h2 className="absolute bottom-6 left-6 font-display text-[clamp(1.9rem,2.6vw,3.35rem)] leading-none text-white">Two seasons crowned.</h2>
             </div>
@@ -232,7 +233,7 @@ export function Home({ navigate }: { navigate: (page: PageKey) => void }) {
             <button onClick={() => navigate("register")} className="gold-cta mt-9 inline-flex items-center gap-3 px-8 py-4 text-xs uppercase tracking-[.2em]">Register interest for the next season. <ArrowRight size={15} /></button>
           </div>
           <div className="luxury-hover-card reveal relative mx-auto aspect-[4/5] w-full max-w-[390px] overflow-hidden border gold-divider bg-[#061122]">
-            <img src={imageRoles.titleMrs} alt="Mrs Maharashtra titleholder" className="luxury-hover-image h-full w-full object-cover object-[50%_10%]" loading="lazy" />
+            <img src={imageRoles.titleMrs} alt="Mrs Maharashtra titleholder" data-skeleton-image className="luxury-hover-image h-full w-full object-cover object-[50%_10%]" loading="lazy" />
             <div className="luxury-hover-overlay absolute inset-0 bg-gradient-to-t from-[#061122]/86 via-transparent to-transparent" />
             <p className="absolute bottom-7 left-7 right-7 font-display text-3xl leading-tight text-white">Be first to hear when applications reopen.</p>
           </div>
@@ -279,7 +280,7 @@ export function Home({ navigate }: { navigate: (page: PageKey) => void }) {
             </div>
             <div className="founder-photo-column">
               <div className="beam-frame beam-frame-soft relative mx-auto h-[clamp(330px,36vw,450px)] max-w-[460px] overflow-hidden border gold-divider bg-[#061122] shadow-[0_34px_110px_rgba(0,0,0,.38)]">
-                <img id="founder-photo-img" src={imageRoles.founderPortrait} alt="Zoya Siraj Sheikh" className="h-full w-full object-cover object-[50%_12%] will-change-transform" loading="lazy" />
+                <img id="founder-photo-img" src={imageRoles.founderPortrait} alt="Zoya Siraj Sheikh" data-skeleton-image className="h-full w-full object-cover object-[50%_12%] will-change-transform" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#061122] via-[#061122]/16 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6"><p className="text-[10px] uppercase tracking-[.3em] text-blush-accent">Founder &amp; Chairman / Nagpur</p></div>
               </div>

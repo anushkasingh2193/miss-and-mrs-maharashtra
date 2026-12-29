@@ -44,6 +44,7 @@ export function Winners(_: { navigate: (page: PageKey) => void }) {
               <img
                 src="/missmrs-assets/featured/winners-hero-lineup.jpg"
                 alt="Six Miss and Mrs. Maharashtra titleholders together on the finale runway"
+                data-skeleton-image
                 className="h-full w-full object-cover object-center"
                 loading="eager"
                 decoding="async"
@@ -66,6 +67,7 @@ export function Winners(_: { navigate: (page: PageKey) => void }) {
           <div
             role="tablist"
             aria-label="Winner categories"
+            data-motion-tab-list
             className="grid w-full grid-cols-2 border gold-divider bg-[#061122]/72 lg:w-auto lg:min-w-[470px]"
           >
             {winnerCategories.map((category, idx) => (
@@ -78,6 +80,7 @@ export function Winners(_: { navigate: (page: PageKey) => void }) {
                 aria-selected={activeCategory === category}
                 aria-controls="winner-category-panel"
                 onClick={() => selectCategory(category)}
+                data-motion-toggle
                 className={cn(
                   "min-h-14 px-5 py-4 text-[10px] uppercase tracking-[.18em] transition focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blush-accent sm:text-[11px]",
                   idx > 0 && "border-l gold-divider",
@@ -95,7 +98,7 @@ export function Winners(_: { navigate: (page: PageKey) => void }) {
         <div id="winner-category-panel" role="tabpanel" aria-labelledby={`winner-category-tab-${winnerCategories.indexOf(activeCategory)}`}>
           <div className="mt-2 flex flex-col gap-4 border-y gold-divider py-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[10px] uppercase tracking-[.22em] text-blush-muted">{activeCategory} seasons</p>
-            <div role="tablist" aria-label={`${activeCategory} seasons`} className="flex max-w-full gap-2 overflow-x-auto">
+            <div data-motion-tab-list role="tablist" aria-label={`${activeCategory} seasons`} className="flex max-w-full gap-2 overflow-x-auto">
               {categorySeasons.map((season, idx) => (
                 <button
                   key={`${season.eyebrow}-${season.title}`}
@@ -106,6 +109,7 @@ export function Winners(_: { navigate: (page: PageKey) => void }) {
                   aria-selected={activeSeason === idx}
                   aria-controls="winner-season-panel"
                   onClick={() => setActiveSeason(idx)}
+                  data-motion-toggle
                   className={cn(
                     "shrink-0 border gold-divider px-4 py-3 text-[10px] uppercase tracking-[.2em] transition focus:outline-none focus:ring-2 focus:ring-blush-accent",
                     activeSeason === idx
@@ -156,6 +160,7 @@ export function Winners(_: { navigate: (page: PageKey) => void }) {
                     <img
                       src={image}
                       alt={`${name}, ${placement}, ${selectedSeason.eyebrow} ${selectedSeason.title}`}
+                      data-skeleton-image
                       className={cn(
                         "luxury-hover-image h-full w-full transition duration-700",
                         showFullSeasonPhoto ? "object-contain" : "object-cover object-[50%_6%]",

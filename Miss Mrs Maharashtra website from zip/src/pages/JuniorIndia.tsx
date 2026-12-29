@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ExternalLink, Instagram, X } from "lucide-react";
+import { ExternalLink, Heart, Instagram, X } from "lucide-react";
 import { juniorIndiaEventGallery, juniorIndiaWinnersGallery, type PageKey } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -55,13 +55,14 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
           </div>
 
           <div className="mb-8 flex flex-col gap-4 border-b gold-divider pb-4 sm:flex-row sm:items-end sm:justify-between" role="tablist" aria-label="Junior India galleries">
-            <div className="inline-grid w-full max-w-md grid-cols-2 border gold-divider bg-[#061122]/75 sm:w-auto">
+            <div data-motion-tab-list className="inline-grid w-full max-w-md grid-cols-2 border gold-divider bg-[#061122]/75 sm:w-auto">
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === "event"}
               aria-controls="junior-india-gallery-panel"
               onClick={() => selectGallery("event")}
+              data-motion-toggle
               className={`min-h-12 border-r gold-divider px-4 py-3 text-xs font-medium uppercase tracking-[0.18em] transition-colors sm:px-6 ${
                 activeTab === "event"
                   ? "bg-blush-accent text-[#020817]"
@@ -76,6 +77,7 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
               aria-selected={activeTab === "winners"}
               aria-controls="junior-india-gallery-panel"
               onClick={() => selectGallery("winners")}
+              data-motion-toggle
               className={`min-h-12 px-4 py-3 text-xs font-medium uppercase tracking-[0.18em] transition-colors sm:px-6 ${
                 activeTab === "winners"
                   ? "bg-blush-accent text-[#020817]"
@@ -106,7 +108,7 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
           {isWinnersGallery ? (
             <div className="mb-8 flex flex-col gap-3 border-y gold-divider py-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-[10px] uppercase tracking-[.22em] text-blush-muted">Filter the crowned class</p>
-              <div className="flex max-w-full gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter Junior India winners">
+              <div data-motion-tab-list className="flex max-w-full gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter Junior India winners">
                 {winnerFilterOptions.map((option) => {
                   const count = juniorIndiaWinnersGallery.filter((photo, index) => option.key === "all" || getWinnerFilter(photo, index) === option.key).length;
                   const isSelected = activeWinnerFilter === option.key;
@@ -117,6 +119,7 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => setActiveWinnerFilter(option.key)}
+                      data-motion-toggle
                       className={cn(
                         "shrink-0 border px-3 py-2.5 text-[10px] uppercase tracking-[.16em] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-accent",
                         isSelected
@@ -154,7 +157,7 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
                 data-junior-event-photo={activeTab === "event" ? "true" : undefined}
                 data-junior-winner-photo={activeTab === "winners" ? "true" : undefined}
                 className={cn(
-                  "luxury-hover-card group flex min-w-0 flex-col overflow-hidden border gold-divider bg-[#050914] transition duration-300 hover:-translate-y-1 hover:border-blush-accent/70 hover:shadow-[0_18px_50px_rgba(0,0,0,.24)]",
+                  "luxury-hover-card group relative flex min-w-0 flex-col overflow-hidden border gold-divider bg-[#050914] transition duration-300 hover:-translate-y-1 hover:border-blush-accent/70 hover:shadow-[0_18px_50px_rgba(0,0,0,.24)]",
                   featuredWinner && "sm:col-span-2 lg:col-span-2",
                 )}
               >
@@ -170,6 +173,7 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
                     <img
                       src={photo.image}
                       alt={photo.alt}
+                      data-skeleton-image
                       loading={index === 0 ? "eager" : "lazy"}
                       decoding="async"
                       className={cn(
@@ -183,6 +187,7 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
                     </span>
                   </div>
                 </button>
+                <LiquidHeart label={`Save ${photo.title}`} />
                 <figcaption className="border-t gold-divider px-3 py-3 sm:px-4 sm:py-4">
                   <div className="flex items-start justify-between gap-3">
                     <p className="eyebrow mb-1 text-gold sm:mb-1.5">{photo.eyebrow}</p>
@@ -239,5 +244,23 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
         </div>
       ) : null}
     </>
+  );
+}
+
+function LiquidHeart({ label }: { label: string }) {
+  const [liked, setLiked] = useState(false);
+
+  return (
+    <button
+      type="button"
+      className="liquid-heart absolute right-3 top-3 z-10"
+      aria-label={label}
+      aria-pressed={liked}
+      data-liked={liked}
+      data-liquid-heart
+      onClick={() => setLiked((current) => !current)}
+    >
+      <Heart size={15} strokeWidth={1.6} fill={liked ? "currentColor" : "none"} aria-hidden="true" />
+    </button>
   );
 }
