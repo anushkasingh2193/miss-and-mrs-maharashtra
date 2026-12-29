@@ -26,7 +26,7 @@ function getWinnerFilter(photo: GalleryPhoto, index: number): WinnerFilter {
 
 function getWinnerDescription(photo: GalleryPhoto, index: number) {
   if (index >= 8) return null;
-  return `${photo.title} was crowned ${photo.eyebrow.toLowerCase()} at the Junior India 2026 finale.`;
+  return `Crowned ${photo.eyebrow} at the Junior India 2026 finale.`;
 }
 
 export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
@@ -136,8 +136,8 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
             id="junior-india-gallery-panel"
             role="tabpanel"
             className={cn(
-              "grid gap-4 sm:gap-5 lg:gap-6",
-              isWinnersGallery ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-2 lg:grid-cols-3",
+              "grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:gap-6",
+              isWinnersGallery ? "lg:grid-cols-4" : "lg:grid-cols-3",
             )}
           >
             {activeGallery.map((photo, index) => {
@@ -154,7 +154,7 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
                 data-junior-event-photo={activeTab === "event" ? "true" : undefined}
                 data-junior-winner-photo={activeTab === "winners" ? "true" : undefined}
                 className={cn(
-                  "luxury-hover-card group flex min-w-0 flex-col overflow-hidden border gold-divider bg-[#050914]",
+                  "luxury-hover-card group flex min-w-0 flex-col overflow-hidden border gold-divider bg-[#050914] transition duration-300 hover:-translate-y-1 hover:border-blush-accent/70 hover:shadow-[0_18px_50px_rgba(0,0,0,.24)]",
                   featuredWinner && "sm:col-span-2 lg:col-span-2",
                 )}
               >
@@ -165,8 +165,7 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
                   aria-label={`Open ${photo.title} portrait`}
                 >
                   <div className={cn(
-                    "relative min-h-0 overflow-hidden bg-[#081322]",
-                    isWinnersGallery ? (featuredWinner ? "aspect-[4/3]" : "aspect-[3/4]") : "aspect-[4/3]",
+                    "relative aspect-[3/2] min-h-0 overflow-hidden bg-[#081322]",
                   )}>
                     <img
                       src={photo.image}
@@ -175,7 +174,7 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
                       decoding="async"
                       className={cn(
                         "absolute inset-0 h-full w-full transition duration-700 group-hover/image:scale-[1.025] group-hover/image:brightness-110",
-                        isWinnersGallery ? "object-contain p-2 sm:p-3" : "object-cover object-center",
+                        "object-contain p-1.5 sm:p-2",
                       )}
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#020817]/55 via-transparent to-transparent opacity-70" aria-hidden="true" />
