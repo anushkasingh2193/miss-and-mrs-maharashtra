@@ -162,6 +162,54 @@ export const juniorIndiaEventGallery = [
 
 export const juniorIndiaWinnersGallery = [
   {
+    image: `${LOCAL}junior-india/winners-2026/shanaya-chadda.jpg`,
+    eyebrow: "Junior Miss India · Winner",
+    title: "Shanaya Chadda",
+    alt: "Shanaya Chadda, Junior Miss India winner, at the Junior India finale",
+  },
+  {
+    image: `${LOCAL}junior-india/winners-2026/arhaan-sheikh.jpg`,
+    eyebrow: "Junior Master India",
+    title: "Arhaan Sheikh",
+    alt: "Arhaan Sheikh, Junior Master India winner, at the Junior India finale",
+  },
+  {
+    image: `${LOCAL}junior-india/winners-2026/rajvi-wankhede.jpg`,
+    eyebrow: "Junior Miss India · 1st Runner-Up",
+    title: "Rajvi Wankhede",
+    alt: "Rajvi Wankhede, Junior Miss India first runner-up, at the Junior India finale",
+  },
+  {
+    image: `${LOCAL}junior-india/winners-2026/shreyansh.jpg`,
+    eyebrow: "Junior India King",
+    title: "Shreyansh",
+    alt: "Shreyansh, Junior India King, at the Junior India finale",
+  },
+  {
+    image: `${LOCAL}junior-india/winners-2026/ayat-sheikh.jpg`,
+    eyebrow: "Junior India Star",
+    title: "Ayat Sheikh",
+    alt: "Ayat Sheikh, Junior India Star, at the Junior India finale",
+  },
+  {
+    image: `${LOCAL}junior-india/winners-2026/devyani-madhumatke.jpg`,
+    eyebrow: "Junior India Diva",
+    title: "Devyani Madhumatke",
+    alt: "Devyani Madhumatke, Junior India Diva, at the Junior India finale",
+  },
+  {
+    image: `${LOCAL}junior-india/winners-2026/anvi-nagpure.jpg`,
+    eyebrow: "Junior India Queen",
+    title: "Anvi Nagpure",
+    alt: "Anvi Nagpure, Junior India Queen, at the Junior India finale",
+  },
+  {
+    image: `${LOCAL}junior-india/winners-2026/nitvik-masulkar.jpg`,
+    eyebrow: "Junior India Prince",
+    title: "Nitvik Masulkar",
+    alt: "Nitvik Masulkar, Junior India Prince, at the Junior India finale",
+  },
+  {
     image: `${LOCAL}junior-india/winners-2026/junior-winners-official.webp`,
     eyebrow: "Official portrait",
     title: "The crowned Junior India winners",
