@@ -240,10 +240,14 @@ export function Home({ navigate }: { navigate: (page: PageKey) => void }) {
         </div>
       </Section>
 
-      <Section className="finalist-benefits-section cinematic-band gold-lift">
+      <Section className="finalist-benefits-section cinematic-band gold-lift !py-[clamp(56px,7vw,112px)]">
         <div data-home-section>
-          <SectionHeader eyebrow="Archive" title="Four moments from the pageant floor." />
-          <div className="grid gap-5 md:grid-cols-4">
+          <div className="reveal mb-12 flex justify-center text-center sm:mb-14">
+            <h2 className="whitespace-nowrap font-display text-[clamp(1.05rem,3.2vw,4.5rem)] leading-none tracking-tight text-blush-ink">
+              Four moments from the pageant floor.
+            </h2>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {archive.map((item) => (
               <VideoTile
                 key={item.no}
@@ -254,6 +258,7 @@ export function Home({ navigate }: { navigate: (page: PageKey) => void }) {
                 autoPlay
                 muted
                 loop
+                controls={false}
               />
             ))}
           </div>

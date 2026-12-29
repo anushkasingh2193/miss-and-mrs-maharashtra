@@ -5,24 +5,8 @@ import { cn } from "@/lib/utils";
 
 type GalleryTab = "event" | "winners";
 type GalleryPhoto = (typeof juniorIndiaEventGallery)[number] | (typeof juniorIndiaWinnersGallery)[number];
-type WinnerFilter = "all" | "winner" | "runner-up" | "special" | "finale";
-
-const winnerFilterOptions: Array<{ key: WinnerFilter; label: string }> = [
-  { key: "all", label: "All titleholders" },
-  { key: "winner", label: "Primary winners" },
-  { key: "runner-up", label: "Runner-ups" },
-  { key: "special", label: "Special titles" },
-  { key: "finale", label: "Finale moments" },
-];
 
 const officialInstagramUrl = "https://www.instagram.com/missandmrsmaharashtraofficial/";
-
-function getWinnerFilter(photo: GalleryPhoto, index: number): WinnerFilter {
-  if (index >= 8) return "finale";
-  if (/runner-up/i.test(photo.eyebrow)) return "runner-up";
-  if (/(king|prince|queen|diva|star)/i.test(photo.eyebrow)) return "special";
-  return "winner";
-}
 
 function getWinnerDescription(photo: GalleryPhoto, index: number) {
   if (index >= 8) return null;
@@ -31,15 +15,12 @@ function getWinnerDescription(photo: GalleryPhoto, index: number) {
 
 export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
   const [activeTab, setActiveTab] = useState<GalleryTab>("winners");
-  const [activeWinnerFilter, setActiveWinnerFilter] = useState<WinnerFilter>("all");
   const [lightbox, setLightbox] = useState<GalleryPhoto | null>(null);
   const activeGallery = activeTab === "event" ? juniorIndiaEventGallery : juniorIndiaWinnersGallery;
   const isWinnersGallery = activeTab === "winners";
-  const crownedWinnerCount = 8;
 
   const selectGallery = (tab: GalleryTab) => {
     setActiveTab(tab);
-    setActiveWinnerFilter("all");
     setLightbox(null);
   };
 
@@ -47,14 +28,13 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
     <>
       <section className="border-b gold-divider bg-[#020817] px-4 py-16 sm:px-6 sm:py-20 lg:py-24">
         <div className="content-wrap">
-          <div className="mb-10 max-w-2xl sm:mb-12">
-            <p className="eyebrow mb-4">Junior India 2026</p>
-            <h2 className="font-display text-4xl leading-[0.96] text-blush-ink sm:text-5xl lg:text-6xl">
-              Moments from the new generation.
+          <div className="mb-8 text-center sm:mb-10">
+            <h2 className="whitespace-nowrap font-display text-[clamp(1.45rem,7vw,3rem)] leading-tight tracking-tight text-blush-ink">
+              Junior India 2026 Gallery
             </h2>
           </div>
 
-          <div className="mb-8 flex flex-col gap-4 border-b gold-divider pb-4 sm:flex-row sm:items-end sm:justify-between" role="tablist" aria-label="Junior India galleries">
+          <div className="mb-8 flex justify-center border-b gold-divider pb-4" role="tablist" aria-label="Junior India galleries">
             <div data-motion-tab-list className="inline-grid w-full max-w-md grid-cols-2 border gold-divider bg-[#061122]/75 sm:w-auto">
             <button
               type="button"
@@ -87,53 +67,7 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
               Winners Gallery
             </button>
             </div>
-            <p className="text-[10px] uppercase tracking-[.22em] text-blush-muted">
-              {isWinnersGallery ? `${crownedWinnerCount} crowned titleholders` : `${juniorIndiaEventGallery.length} finale moments`}
-            </p>
           </div>
-
-          {isWinnersGallery ? (
-            <div className="mb-8 grid gap-6 border border-blush-accent/35 bg-[linear-gradient(120deg,rgba(193,151,67,.12),rgba(6,17,34,.72)_42%,rgba(6,17,34,.95))] p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:p-9">
-              <div className="max-w-2xl">
-                <p className="eyebrow text-gold">The crowned class · Junior India 2026</p>
-                <h3 className="mt-3 font-display text-3xl leading-[.98] text-blush-ink sm:text-4xl lg:text-5xl">Meet the titleholders.</h3>
-                <p className="mt-4 max-w-xl text-sm leading-7 text-blush-muted sm:text-base">
-                  Eight young titleholders who carried confidence, character and stage presence into the Junior India finale.
-                </p>
-              </div>
-              <p className="text-[10px] uppercase tracking-[.22em] text-blush-accent lg:text-right">Official winners archive<br />Season 2026</p>
-            </div>
-          ) : null}
-
-          {isWinnersGallery ? (
-            <div className="mb-8 flex flex-col gap-3 border-y gold-divider py-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-[10px] uppercase tracking-[.22em] text-blush-muted">Filter the crowned class</p>
-              <div data-motion-tab-list className="flex max-w-full gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter Junior India winners">
-                {winnerFilterOptions.map((option) => {
-                  const count = juniorIndiaWinnersGallery.filter((photo, index) => option.key === "all" || getWinnerFilter(photo, index) === option.key).length;
-                  const isSelected = activeWinnerFilter === option.key;
-
-                  return (
-                    <button
-                      key={option.key}
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => setActiveWinnerFilter(option.key)}
-                      data-motion-toggle
-                      className={cn(
-                        "shrink-0 border px-3 py-2.5 text-[10px] uppercase tracking-[.16em] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blush-accent",
-                        isSelected
-                          ? "border-blush-accent bg-blush-accent text-[#020817]"
-                          : "border gold-divider bg-[#061122]/70 text-blush-muted hover:border-blush-accent/60 hover:text-blush-accent",
-                      )}
-                    >
-                      {option.label} <span className="ml-1 opacity-70">{count}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ) : null}
 
           <div
             id="junior-india-gallery-panel"
@@ -144,11 +78,8 @@ export function JuniorIndia(_: { navigate: (page: PageKey) => void }) {
             )}
           >
             {activeGallery.map((photo, index) => {
-              const winnerFilter = isWinnersGallery ? getWinnerFilter(photo, index) : null;
-              if (isWinnersGallery && activeWinnerFilter !== "all" && winnerFilter !== activeWinnerFilter) return null;
-
-              const featuredWinner = isWinnersGallery && activeWinnerFilter === "all" && index === 0;
-              const namedWinner = isWinnersGallery && index < crownedWinnerCount;
+              const featuredWinner = isWinnersGallery && index === 0;
+              const namedWinner = isWinnersGallery && index < 8;
               const winnerDescription = isWinnersGallery ? getWinnerDescription(photo, index) : null;
 
               return (
